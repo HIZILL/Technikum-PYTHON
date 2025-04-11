@@ -1,0 +1,170 @@
+# SZYFR Vigenere'a
+
+
+# Tablica kodowa
+# A B C D E F G H I J K L M N O P Q R S T U V W X Y Z
+
+# B C D E F G H I J K L M N O P Q R S T U V W X Y Z A
+
+# C D E F G H I J K L M N O P Q R S T U V W X Y Z A B
+
+# D E F G H I J K L M N O P Q R S T U V W X Y Z A B C
+
+# E F G H I J K L M N O P Q R S T U V W X Y Z A B C D
+
+# F G H I J K L M N O P Q R S T U V W X Y Z A B C D E
+
+# G H I J K L M N O P Q R S T U V W X Y Z A B C D E F
+
+# H I J K L M N O P Q R S T U V W X Y Z A B C D E F G
+
+# I J K L M N O P Q R S T U V W X Y Z A B C D E F G H
+
+# J K L M N O P Q R S T U V W X Y Z A B C D E F G H I
+
+# K L M N O P Q R S T U V W X Y Z A B C D E F G H I J
+
+# L M N O P Q R S T U V W X Y Z A B C D E F G H I J K
+
+# M N O P Q R S T U V W X Y Z A B C D E F G H I J K L
+
+# N O P Q R S T U V W X Y Z A B C D E F G H I J K L M
+
+# O P Q R S T U V W X Y Z A B C D E F G H I J K L M N
+
+# P Q R S T U V W X Y Z A B C D E F G H I J K L M N O
+
+# Q R S T U V W X Y Z A B C D E F G H I J K L M N O P
+
+# R S T U V W X Y Z A B C D E F G H I J K L M N O P Q
+
+# S T U V W X Y Z A B C D E F G H I J K L M N O P Q R
+
+# T U V W X Y Z A B C D E F G H I J K L M N O P Q R S
+
+# U V W X Y Z A B C D E F G H I J K L M N O P Q R S T
+
+# V W X Y Z A B C D E F G H I J K L M N O P Q R S T U
+
+# W X Y Z A B C D E F G H I J K L M N O P Q R S T U V
+
+# X Y Z A B C D E F G H I J K L M N O P Q R S T U V W
+
+# Y Z A B C D E F G H I J K L M N O P Q R S T U V W X
+
+# Z A B C D E F G H I J K L M N O P Q R S T U V W X Y
+
+#  KODOWANIE SZYFR Vigenere'a
+
+def encode(data, code):
+    horizontal_menu = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'
+    vertical_menu = horizontal_menu
+
+    table = [
+        'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'BCDEFGHIJKLMNOPQRSTUVWXYZA', 'CDEFGHIJKLMNOPQRSTUVWXYZAB',
+        'DEFGHIJKLMNOPQRSTUVWXYZABC', 'EFGHIJKLMNOPQRSTUVWXYZABCD', 'FGHIJKLMNOPQRSTUVWXYZABCDE',
+        'GHIJKLMNOPQRSTUVWXYZABCDEF', 'HIJKLMNOPQRSTUVWXYZABCDEFG', 'IJKLMNOPQRSTUVWXYZABCDEFGH',
+        'JKLMNOPQRSTUVWXYZABCDEFGHI', 'KLMNOPQRSTUVWXYZABCDEFGHIJ', 'LMNOPQRSTUVWXYZABCDEFGHIJK',
+        'MNOPQRSTUVWXYZABCDEFGHIJKL', 'NOPQRSTUVWXYZABCDEFGHIJKLM', 'OPQRSTUVWXYZABCDEFGHIJKLMN',
+        'PQRSTUVWXYZABCDEFGHIJKLMNO', 'QRSTUVWXYZABCDEFGHIJKLMNOP', 'RSTUVWXYZABCDEFGHIJKLMNOPQ',
+        'STUVWXYZABCDEFGHIJKLMNOPQR', 'TUVWXYZABCDEFGHIJKLMNOPQRS', 'UVWXYZABCDEFGHIJKLMNOPQRST',
+        'VWXYZABCDEFGHIJKLMNOPQRSTU', 'WXYZABCDEFGHIJKLMNOPQRSTUV', 'XYZABCDEFGHIJKLMNOPQRSTUVW',
+        'YZABCDEFGHIJKLMNOPQRSTUVWX', 'ZABCDEFGHIJKLMNOPQRSTUVWXY', 'ZABCDEFGHIJKLMNOPQRSTUVWXY'
+    ]
+
+    build_code = ''
+    code_size = len(code)
+    i = 0
+    for character in data:
+        if character == ' ':
+            build_code += ' '
+            continue
+        if i == code_size:
+            i = 0
+
+        build_code += code[i]
+        i += 1
+
+    
+    output = ''
+    i = 0
+    while i < len(data):
+        if data[i] == ' ':
+            output += ' '
+            i += 1
+            continue
+
+        idx_horizontal = horizontal_menu.index(data[i])
+        idx_vertical = vertical_menu.index(build_code[i])
+
+        value = table[idx_vertical][idx_horizontal]
+        output += value
+
+        i += 1
+
+    return output
+
+
+input_text = 'LOOK'
+code = 'AL'
+
+result = encode(input_text, code)
+print(input_text)
+print(result)
+
+
+
+
+# dEKODOAWNIE UZUPEŁNIJ ALGORYTM - SZYFR Vigenere'a
+
+
+def decode(data, code):
+    horizontal_menu = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'
+
+    table = [
+        'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'BCDEFGHIJKLMNOPQRSTUVWXYZA', 'CDEFGHIJKLMNOPQRSTUVWXYZAB',
+        'DEFGHIJKLMNOPQRSTUVWXYZABC', 'EFGHIJKLMNOPQRSTUVWXYZABCD', 'FGHIJKLMNOPQRSTUVWXYZABCDE',
+        'GHIJKLMNOPQRSTUVWXYZABCDEF', 'HIJKLMNOPQRSTUVWXYZABCDEFG', 'IJKLMNOPQRSTUVWXYZABCDEFGH',
+        'JKLMNOPQRSTUVWXYZABCDEFGHI', 'KLMNOPQRSTUVWXYZABCDEFGHIJ', 'LMNOPQRSTUVWXYZABCDEFGHIJK',
+        'MNOPQRSTUVWXYZABCDEFGHIJKL', 'NOPQRSTUVWXYZABCDEFGHIJKLM', 'OPQRSTUVWXYZABCDEFGHIJKLMN',
+        'PQRSTUVWXYZABCDEFGHIJKLMNO', 'QRSTUVWXYZABCDEFGHIJKLMNOP', 'RSTUVWXYZABCDEFGHIJKLMNOPQ',
+        'STUVWXYZABCDEFGHIJKLMNOPQR', 'TUVWXYZABCDEFGHIJKLMNOPQRS', 'UVWXYZABCDEFGHIJKLMNOPQRST',
+        'VWXYZABCDEFGHIJKLMNOPQRSTU', 'WXYZABCDEFGHIJKLMNOPQRSTUV', 'XYZABCDEFGHIJKLMNOPQRSTUVW',
+        'YZABCDEFGHIJKLMNOPQRSTUVWX', 'ZABCDEFGHIJKLMNOPQRSTUVWXY', 'ZABCDEFGHIJKLMNOPQRSTUVWXY'
+    ]
+
+    build_code = ''
+    code_size = len(code)
+    i = 0
+    for character in data:
+        if character == ' ':
+            build_code += ' '
+            continue
+        if i == code_size:
+            i = 0
+
+        build_code += code[i]
+        i += 1
+
+    output = ''
+    i = 0
+    while i < len(data):
+        if data[i] == ' ':
+            output += ' '
+            i += 1
+            continue
+
+        #decode
+        idx_horizontal = horizontal_menu.index(build_code[i])
+        j = 0
+        while j < len(table):
+            if table[j][idx_horizontal] == data[i]:
+                # dodaj implementacje
+                break
+            j += 1
+
+        i += 1
+
+        #decode end
+
+    return output
